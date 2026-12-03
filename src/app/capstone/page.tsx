@@ -5,7 +5,7 @@ import { RecipeDag } from "@/components/capstone/RecipeDag";
 import { loadLatest } from "@/lib/capstone-store";
 import { simulateAll } from "@/lib/capstone-simulate";
 
-export const metadata = { title: "Bake 70 loaves a day" };
+export const metadata = { title: "Bake 70 Loaves a Day" };
 
 // Freshness contract: re-render on every request, so the grader never sees
 // a cached copy from before your API answered.
@@ -53,7 +53,7 @@ export default async function CapstonePage() {
       </p>
       <h1 className="mt-3 text-4xl font-bold">Bake {chosen.label}</h1>
       <p data-capstone="recommendation" className="mt-4 max-w-prose text-lg text-ink">
-        Bake {chosen.label}. Typical profit next week is {money(chosenOut.typical)}, and you would
+        Bake {chosen.label}. Typical profit each week is {money(chosenOut.typical)}, and you would
         miss {money(probe.limit.atLeast)} about {in100(chosenOut.chanceShort)} weeks.
       </p>
       <p className="mt-3 max-w-prose text-sm text-muted">{probe.limit.plain}</p>
@@ -81,10 +81,10 @@ export default async function CapstonePage() {
       <section className="mt-12">
         <h2 className="text-2xl font-bold">Why not {other.label}?</h2>
         <p className="mt-3 max-w-prose text-muted">
-          Baking {other.label} typically makes more — {money(otherOut.typical)} against{" "}
-          {money(chosenOut.typical)} — but it misses {money(probe.limit.atLeast)} about{" "}
-          {in100(otherOut.chanceShort)} weeks, over the 1 week in 10 you said you can accept. Baking{" "}
-          {chosen.label} gives up some of those better weeks so you stay inside your line.
+          Baking {other.label} makes more on average — {money(otherOut.typical)} versus{" "}
+          {money(chosenOut.typical)} — but it misses the goal of {money(probe.limit.atLeast)} about{" "}
+          {in100(otherOut.chanceShort)} weeks, which is more often than 1 week in 10. Baking{" "}
+          {chosen.label} makes less money on average, but more importantly, it passes our goals.
         </p>
         <OutcomeChart
           atLeast={probe.limit.atLeast}
@@ -101,7 +101,7 @@ export default async function CapstonePage() {
         <h2 className="text-2xl font-bold">How sure can you be?</h2>
         <p data-capstone="uncertainty" className="mt-3 max-w-prose text-muted">
           If you bake {chosen.label}, most weeks land between {money(chosenOut.low)} and{" "}
-          {money(chosenOut.high)}. If you bake {other.label}, the likely range is{" "}
+          {money(chosenOut.high)}. If you bake {other.label}, most weeks fall within{" "}
           {money(otherOut.low)} to {money(otherOut.high)}. Baking {chosen.label} comes out ahead of{" "}
           {other.label} in {beats} weeks. Average demand rests on only {basedOn} past days. Another
           month of daily counts would tighten that average and could change how often {other.label}{" "}
@@ -109,7 +109,7 @@ export default async function CapstonePage() {
         </p>
         <p className="mt-3 max-w-prose text-muted">
           If you could accept missing {money(probe.limit.atLeast)} more often than 1 week in 10,{" "}
-          {other.label} would be the pick because its typical week is higher. More days of demand
+          {other.label} would be desirable because its typical week is higher. More days of demand
           would also tell us whether the extra shortfall from {other.label} is real or just those{" "}
           {basedOn} days wobbling.
         </p>
